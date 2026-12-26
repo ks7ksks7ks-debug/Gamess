@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Музыкальные игры — Сольфеджио</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    min-height: 100dvh;
+    background: linear-gradient(160deg, #0d254c 0%, #163c73 48%, #21579c 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 14px 28px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  .snowflakes {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .snowflake {
+    position: absolute;
+    top: -10%;
+    color: rgba(255, 255, 255, 0.72);
+    user-select: none;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    0% {
+      transform: translateY(-10vh) translateX(0) rotate(0deg);
+    }
+    100% {
+      transform: translateY(112vh) translateX(18px) rotate(360deg);
+    }
+  }
+
+  .container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  header {
+    text-align: center;
+    padding: 8px 6px 4px;
+  }
+
+  .badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    color: #ffe082;
+    margin-bottom: 8px;
+  }
+
+  header h1 {
+    font-size: clamp(22px, 6vw, 28px);
+    font-weight: 800;
+    line-height: 1.2;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  }
+
+  header p {
+    font-size: 13px;
+    color: #cfe3ff;
+    margin-top: 4px;
+  }
+
+  .games-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .game-card {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.96);
+    color: #162b49;
+    border-radius: 18px;
+    padding: 12px 15px;
+    box-shadow: 0 6px 18px rgba(5, 18, 40, 0.28);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .game-card:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) {
+    .game-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(5, 18, 40, 0.35);
+    }
+  }
+
+  .icon-box {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 3px 8px rgba(15, 35, 70, 0.15), inset 0 1px 2px rgba(255, 255, 255, 0.7);
+  }
+
+  .icon-box svg,
+  .icon-box img {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .c-zinochka {
+    background: linear-gradient(155deg, #fff5f5 0%, #ffd6dc 100%);
+    border: 1.5px solid #f48fb1;
+  }
+
+  .c-matroskin {
+    background: linear-gradient(180deg, #6ab2f7 0%, #bce0ff 56%, #7cc444 56%, #4b8f24 100%);
+    border: 1.5px solid #66bb6a;
+    padding: 3px 3px 0;
+  }
+
+  .c-matroskin img {
+    object-fit: contain;
+    object-position: bottom center;
+    filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.28));
+  }
+
+  .c-intervaly {
+    background: linear-gradient(155deg, #f3f9ff 0%, #d4ebff 100%);
+    border: 1.5px solid #64b5f6;
+  }
+
+  .c-tonalnosti {
+    background: linear-gradient(180deg, #1b3d6d 0%, #2f66ad 68%, #e3f2fd 68%, #ffffff 100%);
+    border: 1.5px solid #90caf9;
+  }
+
+  .c-teoriya {
+    background: linear-gradient(155deg, #fffdf2 0%, #ffecb3 100%);
+    border: 1.5px solid #ffd54f;
+  }
+
+  .card-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .card-info h2 {
+    font-size: 16px;
+    font-weight: 800;
+    color: #132c52;
+    line-height: 1.25;
+  }
+
+  .card-info p {
+    font-size: 12.5px;
+    color: #4f6482;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+
+  .play-arrow {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #eef4fc;
+    color: #1d56a8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 900;
+    flex-shrink: 0;
+  }
+
+  footer {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="snowflakes" id="snowflakes" aria-hidden="true"></div>
+
+<div class="container">
+  <header>
+    <div class="badge">&#10052; Музыкальная шкатулка &#10052;</div>
+    <h1>Игры по сольфеджио</h1>
+    <p>Выбери тренажёр, чтобы начать игру</p>
+  </header>
+
+  <main class="games-list">
+    <!-- 1. Зиночка и ритм: кудрявая девочка в очках, красном платье и ритмическая группа -->
+    <a class="game-card" href="./%D0%97%D0%B8%D0%BD%D0%BE%D1%87%D0%BA%D0%B0%20%D0%B8%20%D1%80%D0%B8%D1%82%D0%BC.html">
+      <div class="icon-box c-zinochka">
+        <svg viewBox="0 0 64 64">
+          <!-- Кудрявые волосы -->
+          <circle cx="21" cy="22" r="7" fill="#5d331a"/>
+          <circle cx="43" cy="22" r="7" fill="#5d331a"/>
+          <circle cx="19" cy="30" r="6.5" fill="#4a2611"/>
+          <circle cx="45" cy="30" r="6.5" fill="#4a2611"/>
+          <circle cx="26" cy="15" r="7" fill="#5d331a"/>
+          <circle cx="38" cy="15" r="7" fill="#5d331a"/>
+          <circle cx="32" cy="13" r="6.5" fill="#6e3e22"/>
+          <!-- Красный бантик -->
+          <path d="M 38 11 L 45 8 L 43 15 Z" fill="#e53935"/>
+          <path d="M 48 11 L 41 8 L 43 15 Z" fill="#e53935"/>
+          <circle cx="43" cy="11.5" r="2" fill="#b71c1c"/>
+          <!-- Красное платье -->
+          <path d="M 19 64 L 24 44 L 40 44 L 45 64 Z" fill="#d32f2f"/>
+          <path d="M 27 44 L 32 49 L 37 44 Z" fill="#ffffff"/>
+          <!-- Голова -->
+          <circle cx="32" cy="28" r="12.5" fill="#ffe0c2"/>
+          <!-- Очки -->
+          <circle cx="27.2" cy="27.5" r="4.3" fill="#ffffff" fill-opacity="0.55" stroke="#1d4e89" stroke-width="1.7"/>
+          <circle cx="36.8" cy="27.5" r="4.3" fill="#ffffff" fill-opacity="0.55" stroke="#1d4e89" stroke-width="1.7"/>
+          <line x1="31.5" y1="27.5" x2="32.5" y2="27.5" stroke="#1d4e89" stroke-width="1.7"/>
+          <!-- Глаза и улыбка -->
+          <circle cx="27.2" cy="27.5" r="1.4" fill="#1b2631"/>
+          <circle cx="36.8" cy="27.5" r="1.4" fill="#1b2631"/>
+          <path d="M 28.5 34 Q 32 37.5 35.5 34" fill="none" stroke="#c0392b" stroke-width="1.6" stroke-linecap="round"/>
+          <!-- Мини-ритм (восьмая и две шестнадцатые) -->
+          <g fill="#1d4e89" stroke="#1d4e89">
+            <ellipse cx="9" cy="56" rx="2.6" ry="1.9" transform="rotate(-18 9 56)"/>
+            <ellipse cx="16" cy="56" rx="2.6" ry="1.9" transform="rotate(-18 16 56)"/>
+            <line x1="11.2" y1="55.5" x2="11.2" y2="45" stroke-width="1.5"/>
+            <line x1="18.2" y1="55.5" x2="18.2" y2="45" stroke-width="1.5"/>
+            <line x1="11.2" y1="45.5" x2="18.2" y2="45.5" stroke-width="2.2"/>
+            <line x1="14.7" y1="48.5" x2="18.2" y2="48.5" stroke-width="2"/>
+          </g>
+        </svg>
+      </div>
+      <div class="card-info">
+        <h2>Зиночка и ритм</h2>
+        <p>Угадай ритмический рисунок на слух и укрась комнату</p>
+      </div>
+      <div class="play-arrow">&#9654;</div>
+    </a>
+
+    <!-- 2. Трезвучия с Матроскиным: портрет Матроскина на лугу -->
+    <a class="game-card" href="./%D1%82%D1%80%D0%B5%D0%B7%D0%B2%D1%83%D1%87%D0%B8%D1%8F%20%D1%81%20%D0%BC%D0%B0%D1%82%D1%80%D0%BE%D1%81%D0%BA%D0%B8%D0%BD%D1%8B%D0%BC.html">
+      <div class="icon-box c-matroskin">
+        <img src="data:image/webp;base64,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" alt="Матроскин">
+      </div>
+      <div class="card-info">
+        <h2>Трезвучия с Матроскиным</h2>
+        <p>Найди пары трезвучий и помоги коту дойти до Мурки</p>
+      </div>
+      <div class="play-arrow">&#9654;</div>
+    </a>
+
+    <!-- 3. Интервалы: нотный стан, скрипичный ключ и интервал (терция / квинта) с обозначением -->
+    <a class="game-card" href="./intervaly.html">
+      <div class="icon-box c-intervaly">
+        <svg viewBox="0 0 64 64">
+          <g stroke="#607d8b" stroke-width="1.3">
+            <line x1="6" y1="18" x2="58" y2="18"/>
+            <line x1="6" y1="25" x2="58" y2="25"/>
+            <line x1="6" y1="32" x2="58" y2="32"/>
+            <line x1="6" y1="39" x2="58" y2="39"/>
+            <line x1="6" y1="46" x2="58" y2="46"/>
+          </g>
+          <text x="7" y="45" font-size="36" font-family="serif" fill="#1565c0">&#119070;</text>
+          <!-- Нижняя и верхняя ноты интервала -->
+          <ellipse cx="35" cy="42.5" rx="4.6" ry="3.3" transform="rotate(-15 35 42.5)" fill="#0d254c"/>
+          <ellipse cx="35" cy="28.5" rx="4.6" ry="3.3" transform="rotate(-15 35 28.5)" fill="#0d254c"/>
+          <line x1="39.2" y1="42" x2="39.2" y2="15" stroke="#0d254c" stroke-width="1.7"/>
+          <!-- Обозначение ч.5 -->
+          <rect x="43" y="46" width="17" height="14" rx="4" fill="#1976d2"/>
+          <text x="51.5" y="56.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">ч.5</text>
+        </svg>
+      </div>
+      <div class="card-info">
+        <h2>Интервалы</h2>
+        <p>Тренажёр по музыкальным интервалам</p>
+      </div>
+      <div class="play-arrow">&#9654;</div>
+    </a>
+
+    <!-- 4. Параллельные тональности: галчонок Хватайка, заснеженная ёлочка и голубой шарик -->
+    <a class="game-card" href="./tonalnosti.html">
+      <div class="icon-box c-tonalnosti">
+        <svg viewBox="0 0 64 64">
+          <!-- Звёзды -->
+          <circle cx="12" cy="11" r="1.2" fill="#fff9c4"/>
+          <circle cx="26" cy="8" r="1" fill="#ffffff"/>
+          <!-- Заснеженная ёлка справа -->
+          <polygon points="46,10 35,28 57,28" fill="#1b5e20"/>
+          <polygon points="46,20 32,40 60,40" fill="#2e7d32"/>
+          <polygon points="46,31 30,52 62,52" fill="#1b5e20"/>
+          <!-- Снег на ветках -->
+          <path d="M 41 18 Q 46 21 51 18" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          <path d="M 37 30 Q 46 34 55 30" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Голубой ёлочный шарик -->
+          <circle cx="37" cy="38" r="4.8" fill="#29b6f6" stroke="#ffffff" stroke-width="1"/>
+          <circle cx="35.5" cy="36.5" r="1.3" fill="#e1f5fe"/>
+          <!-- Галчонок Хватайка слева на снегу -->
+          <ellipse cx="18" cy="43" rx="8.5" ry="7" fill="#263238"/>
+          <circle cx="21" cy="34" r="6" fill="#37474f"/>
+          <!-- Крылышко -->
+          <ellipse cx="15" cy="43" rx="5" ry="3.2" transform="rotate(-20 15 43)" fill="#455a64"/>
+          <!-- Глаз и жёлтый клюв -->
+          <circle cx="22.8" cy="33" r="2.2" fill="#ffffff"/>
+          <circle cx="23.3" cy="33" r="1.1" fill="#000000"/>
+          <polygon points="26.5,33.5 32.5,35.5 26.5,37.5" fill="#ffb300"/>
+          <!-- Лапки -->
+          <line x1="16" y1="49.5" x2="15" y2="54" stroke="#ff8f00" stroke-width="1.6"/>
+          <line x1="20" y1="49.5" x2="21" y2="54" stroke="#ff8f00" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <div class="card-info">
+        <h2>Параллельные тональности</h2>
+        <p>Подбери пары тональностей вместе с галчонком Хватайкой</p>
+      </div>
+      <div class="play-arrow">&#9654;</div>
+    </a>
+
+    <!-- 5. Музыкальная теория: нотная тетрадь, скрипичный ключ, диез, бемоль и знак вопроса -->
+    <a class="game-card" href="./teoriya.html">
+      <div class="icon-box c-teoriya">
+        <svg viewBox="0 0 64 64">
+          <!-- Раскрытая нотная тетрадь -->
+          <rect x="8" y="14" width="48" height="38" rx="5" fill="#ffffff" stroke="#f57f17" stroke-width="2"/>
+          <line x1="32" y1="14" x2="32" y2="52" stroke="#ffe082" stroke-width="1.8"/>
+          <!-- Нотные линейки -->
+          <g stroke="#90a4ae" stroke-width="1.1">
+            <line x1="12" y1="23" x2="29" y2="23"/>
+            <line x1="12" y1="28" x2="29" y2="28"/>
+            <line x1="12" y1="33" x2="29" y2="33"/>
+            <line x1="12" y1="38" x2="29" y2="38"/>
+            <line x1="35" y1="23" x2="52" y2="23"/>
+            <line x1="35" y1="28" x2="52" y2="28"/>
+            <line x1="35" y1="33" x2="52" y2="33"/>
+            <line x1="35" y1="38" x2="52" y2="38"/>
+          </g>
+          <!-- Скрипичный ключ слева -->
+          <text x="13" y="39" font-size="25" font-family="serif" fill="#e65100">&#119070;</text>
+          <!-- Знаки альтерации и нота справа -->
+          <text x="36" y="34" font-size="15" font-weight="bold" fill="#1565c0">&#9839;</text>
+          <ellipse cx="47" cy="30.5" rx="3.4" ry="2.4" transform="rotate(-15 47 30.5)" fill="#1b2631"/>
+          <line x1="50" y1="30" x2="50" y2="19" stroke="#1b2631" stroke-width="1.4"/>
+          <!-- Золотой значок вопроса внизу -->
+          <circle cx="48" cy="47" r="10" fill="#ff8f00" stroke="#ffffff" stroke-width="1.5"/>
+          <text x="48" y="51.5" text-anchor="middle" font-size="13" font-weight="900" fill="#ffffff">?</text>
+        </svg>
+      </div>
+      <div class="card-info">
+        <h2>Музыкальная теория</h2>
+        <p>Вопросы и задания по основам сольфеджио</p>
+      </div>
+      <div class="play-arrow">&#9654;</div>
+    </a>
+  </main>
+
+  <footer>Удачи на занятиях по сольфеджио!</footer>
+</div>
+
+<script>
+  const snowContainer = document.getElementById('snowflakes');
+  const symbols = ['❄', '❅', '❆', '•'];
+  for (let i = 0; i < 24; i++) {
+    const el = document.createElement('span');
+    el.className = 'snowflake';
+    el.textContent = symbols[i % symbols.length];
+    el.style.left = (Math.random() * 100).toFixed(1) + '%';
+    el.style.fontSize = (10 + Math.random() * 12).toFixed(0) + 'px';
+    el.style.animationDuration = (7 + Math.random() * 9).toFixed(1) + 's';
+    el.style.animationDelay = (-Math.random() * 12).toFixed(1) + 's';
+    snowContainer.appendChild(el);
+  }
+</script>
+</body>
+</html>
