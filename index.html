@@ -3,18 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Музыкальные игры — Сольфеджио</title>
+  <title>Музыкальные игры</title>
   <style>
     :root {
-      --bg-top: #09152b;
-      --bg-mid: #12284c;
-      --bg-bot: #1a3b6e;
+      --bg-top: #07193d;
+      --bg-mid: #0d2b66;
+      --bg-bot: #154296;
       --card-bg: rgba(255, 255, 255, 0.12);
-      --card-border: rgba(255, 255, 255, 0.28);
+      --card-border: rgba(186, 224, 255, 0.32);
       --card-hover: rgba(255, 255, 255, 0.22);
-      --gold: #ffd86b;
       --text-main: #ffffff;
-      --text-sub: #d7e6ff;
     }
 
     * {
@@ -29,12 +27,13 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       color: var(--text-main);
       background:
-        radial-gradient(circle at 20% 15%, rgba(120, 185, 255, 0.22), transparent 40%),
-        radial-gradient(circle at 85% 25%, rgba(255, 216, 107, 0.16), transparent 38%),
-        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+        radial-gradient(circle at 18% 12%, rgba(92, 179, 255, 0.30), transparent 44%),
+        radial-gradient(circle at 84% 22%, rgba(130, 200, 255, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 88%, rgba(45, 130, 240, 0.28), transparent 50%),
+        linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 50%, var(--bg-bot) 100%);
       overflow-x: hidden;
       position: relative;
-      padding: 22px 14px 36px;
+      padding: 16px 14px 36px;
     }
 
     #snow-canvas {
@@ -46,89 +45,76 @@
       z-index: 1;
     }
 
-    .garland {
+    /* Ряд крупных светящихся голубых снежинок */
+    .snowflakes-row {
       position: relative;
-      z-index: 2;
+      z-index: 3;
+      max-width: 620px;
+      margin: 0 auto 18px;
       display: flex;
-      justify-content: center;
-      gap: 14px;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 6px;
+      pointer-events: none;
     }
 
-    .bulb {
-      width: 11px;
-      height: 15px;
-      border-radius: 50% 50% 55% 55%;
-      animation: twinkle 2.2s infinite ease-in-out alternate;
+    .glow-flake {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      filter: drop-shadow(0 0 8px rgba(86, 204, 255, 0.95)) drop-shadow(0 0 18px rgba(41, 168, 255, 0.75));
+      animation: frostGlow 2.8s infinite ease-in-out alternate;
     }
 
-    .bulb:nth-child(4n+1) { background: #ff5e7e; box-shadow: 0 0 12px #ff5e7e; animation-delay: 0s; }
-    .bulb:nth-child(4n+2) { background: #ffd86b; box-shadow: 0 0 12px #ffd86b; animation-delay: 0.5s; }
-    .bulb:nth-child(4n+3) { background: #5ce1e6; box-shadow: 0 0 12px #5ce1e6; animation-delay: 1s; }
-    .bulb:nth-child(4n+4) { background: #7bed9f; box-shadow: 0 0 12px #7bed9f; animation-delay: 1.5s; }
+    .glow-flake:nth-child(even) {
+      width: 38px;
+      height: 38px;
+      animation-delay: 1.4s;
+    }
 
-    @keyframes twinkle {
-      0% { opacity: 0.45; transform: scale(0.92); }
-      100% { opacity: 1; transform: scale(1.1); }
+    .glow-flake:nth-child(3n) {
+      animation-delay: 0.7s;
+    }
+
+    @keyframes frostGlow {
+      0% {
+        opacity: 0.72;
+        transform: scale(0.95) rotate(-6deg);
+        filter: drop-shadow(0 0 6px rgba(86, 204, 255, 0.75)) drop-shadow(0 0 14px rgba(41, 168, 255, 0.55));
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1.06) rotate(6deg);
+        filter: drop-shadow(0 0 11px rgba(145, 228, 255, 1)) drop-shadow(0 0 24px rgba(56, 189, 248, 0.95));
+      }
     }
 
     .container {
       position: relative;
       z-index: 2;
-      max-width: 640px;
+      max-width: 620px;
       margin: 0 auto;
-    }
-
-    header {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 5px 14px;
-      border-radius: 999px;
-      background: rgba(255, 216, 107, 0.16);
-      border: 1px solid rgba(255, 216, 107, 0.45);
-      color: var(--gold);
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      margin-bottom: 10px;
-    }
-
-    h1 {
-      font-size: 28px;
-      font-weight: 800;
-      line-height: 1.2;
-      text-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
-      margin-bottom: 6px;
-    }
-
-    .subtitle {
-      font-size: 15px;
-      color: var(--text-sub);
     }
 
     .games-list {
       display: flex;
       flex-direction: column;
-      gap: 13px;
+      gap: 12px;
     }
 
     .game-card {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 15px;
       text-decoration: none;
       color: inherit;
       background: var(--card-bg);
       border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 13px 15px;
+      border-radius: 22px;
+      padding: 11px 16px;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 8px 24px rgba(4, 12, 28, 0.28);
+      box-shadow: 0 8px 24px rgba(3, 14, 42, 0.35);
       transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
@@ -136,33 +122,24 @@
     .game-card:active {
       transform: translateY(-2px) scale(1.01);
       background: var(--card-hover);
-      border-color: rgba(255, 216, 107, 0.65);
+      border-color: rgba(255, 224, 130, 0.72);
     }
 
-    .icon-box {
-      flex: 0 0 62px;
-      width: 62px;
-      height: 62px;
-      border-radius: 16px;
+    .bauble-wrap {
+      flex: 0 0 66px;
+      width: 66px;
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(0, 0, 0, 0.25);
+      filter: drop-shadow(0 5px 10px rgba(2, 10, 32, 0.45));
     }
 
-    .icon-box svg {
-      width: 44px;
-      height: 44px;
+    .bauble-wrap svg {
+      width: 66px;
+      height: 68px;
       display: block;
     }
-
-    .ic-rhythm { background: linear-gradient(135deg, #ff758c, #ff7eb3); }
-    .ic-cat    { background: linear-gradient(135deg, #4facfe, #00f2fe); }
-    .ic-frog   { background: linear-gradient(135deg, #43e97b, #38f9d7); }
-    .ic-letters{ background: linear-gradient(135deg, #fa709a, #fee140); }
-    .ic-interv { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
-    .ic-tonal  { background: linear-gradient(135deg, #30cfd0, #330867); }
-    .ic-theory { background: linear-gradient(135deg, #f6d365, #fda085); }
 
     .card-info {
       flex: 1;
@@ -170,17 +147,11 @@
     }
 
     .card-title {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 700;
       line-height: 1.25;
-      margin-bottom: 4px;
       color: #ffffff;
-    }
-
-    .card-desc {
-      font-size: 13.5px;
-      line-height: 1.35;
-      color: var(--text-sub);
+      text-shadow: 0 2px 8px rgba(3, 14, 42, 0.4);
     }
 
     .play-btn {
@@ -188,185 +159,292 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      background: rgba(255, 216, 107, 0.2);
-      border: 1px solid rgba(255, 216, 107, 0.55);
-      color: var(--gold);
+      background: rgba(160, 216, 255, 0.18);
+      border: 1px solid rgba(205, 236, 255, 0.55);
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 14px;
-    }
-
-    footer {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 14px;
-      color: var(--text-sub);
-      opacity: 0.9;
+      font-size: 13px;
     }
   </style>
 </head>
 <body>
   <canvas id="snow-canvas"></canvas>
 
-  <div class="garland" aria-hidden="true">
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
-    <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+  <!-- Ряд светящихся голубых крупных снежинок -->
+  <div class="snowflakes-row" aria-hidden="true">
+    <svg class="glow-flake" viewBox="0 0 64 64" fill="none">
+      <g stroke="#b8ecff" stroke-width="2.4" stroke-linecap="round">
+        <line x1="32" y1="6" x2="32" y2="58"/>
+        <line x1="6" y1="32" x2="58" y2="32"/>
+        <line x1="13.6" y1="13.6" x2="50.4" y2="50.4"/>
+        <line x1="50.4" y1="13.6" x2="13.6" y2="50.4"/>
+        <path d="M26 13L32 19L38 13M26 51L32 45L38 51M13 26L19 32L13 38M51 26L45 32L51 38"/>
+        <path d="M16 22L22 22L22 16M48 22L42 22L42 16M16 42L22 42L22 48M48 42L42 42L42 48"/>
+      </g>
+      <circle cx="32" cy="32" r="4" fill="#e6f8ff"/>
+    </svg>
+
+    <svg class="glow-flake" viewBox="0 0 64 64" fill="none">
+      <g stroke="#9be4ff" stroke-width="2.4" stroke-linecap="round">
+        <line x1="32" y1="6" x2="32" y2="58"/>
+        <line x1="9.5" y1="19" x2="54.5" y2="45"/>
+        <line x1="54.5" y1="19" x2="9.5" y2="45"/>
+        <path d="M26 12L32 18L38 12M26 52L32 46L38 52"/>
+        <path d="M13 26L20 25L18 18M51 38L44 39L46 46"/>
+        <path d="M46 18L44 25L51 26M18 46L20 39L13 38"/>
+      </g>
+      <polygon points="32,25 38,32 32,39 26,32" fill="#dff6ff" fill-opacity="0.85"/>
+    </svg>
+
+    <svg class="glow-flake" viewBox="0 0 64 64" fill="none">
+      <g stroke="#c4f0ff" stroke-width="2.4" stroke-linecap="round">
+        <line x1="32" y1="5" x2="32" y2="59"/>
+        <line x1="5" y1="32" x2="59" y2="32"/>
+        <line x1="13" y1="13" x2="51" y2="51"/>
+        <line x1="51" y1="13" x2="13" y2="51"/>
+        <path d="M27 11L32 16L37 11M27 53L32 48L37 53M11 27L16 32L11 37M53 27L48 32L53 37"/>
+      </g>
+      <circle cx="32" cy="32" r="7" stroke="#e8f9ff" stroke-width="2" fill="rgba(180,238,255,0.28)"/>
+      <circle cx="32" cy="32" r="2.6" fill="#ffffff"/>
+    </svg>
+
+    <svg class="glow-flake" viewBox="0 0 64 64" fill="none">
+      <g stroke="#9be4ff" stroke-width="2.4" stroke-linecap="round">
+        <line x1="32" y1="6" x2="32" y2="58"/>
+        <line x1="9.5" y1="19" x2="54.5" y2="45"/>
+        <line x1="54.5" y1="19" x2="9.5" y2="45"/>
+        <path d="M26 12L32 18L38 12M26 52L32 46L38 52"/>
+        <path d="M13 26L20 25L18 18M51 38L44 39L46 46"/>
+        <path d="M46 18L44 25L51 26M18 46L20 39L13 38"/>
+      </g>
+      <circle cx="32" cy="32" r="4.5" fill="#e6f8ff"/>
+    </svg>
+
+    <svg class="glow-flake" viewBox="0 0 64 64" fill="none">
+      <g stroke="#b8ecff" stroke-width="2.4" stroke-linecap="round">
+        <line x1="32" y1="6" x2="32" y2="58"/>
+        <line x1="6" y1="32" x2="58" y2="32"/>
+        <line x1="13.6" y1="13.6" x2="50.4" y2="50.4"/>
+        <line x1="50.4" y1="13.6" x2="13.6" y2="50.4"/>
+        <path d="M26 13L32 19L38 13M26 51L32 45L38 51M13 26L19 32L13 38M51 26L45 32L51 38"/>
+        <path d="M16 22L22 22L22 16M48 22L42 22L42 16M16 42L22 42L22 48M48 42L42 42L42 48"/>
+      </g>
+      <circle cx="32" cy="32" r="4" fill="#e6f8ff"/>
+    </svg>
+
+    <svg class="glow-flake" viewBox="0 0 64 64" fill="none">
+      <g stroke="#c4f0ff" stroke-width="2.4" stroke-linecap="round">
+        <line x1="32" y1="5" x2="32" y2="59"/>
+        <line x1="5" y1="32" x2="59" y2="32"/>
+        <line x1="13" y1="13" x2="51" y2="51"/>
+        <line x1="51" y1="13" x2="13" y2="51"/>
+        <path d="M27 11L32 16L37 11M27 53L32 48L37 53M11 27L16 32L11 37M53 27L48 32L53 37"/>
+      </g>
+      <polygon points="32,25 38,32 32,39 26,32" fill="#dff6ff" fill-opacity="0.85"/>
+    </svg>
   </div>
 
   <main class="container">
-    <header>
-      <div class="badge">❄ Музыкальная шкатулка ❄</div>
-      <h1>Игры по сольфеджио</h1>
-      <p class="subtitle">Выбери тренажёр, чтобы начать игру</p>
-    </header>
-
     <section class="games-list">
-      <!-- 1. Зиночка и ритм -->
+      <!-- 1. Зиночка и ритм — Рубиново-красный шар со снежинкой -->
       <a class="game-card" href="Зиночка и ритм.html">
-        <div class="icon-box ic-rhythm">
-          <svg viewBox="0 0 48 48" fill="none">
-            <rect x="13" y="29" width="22" height="11" rx="3" fill="#2e7d32"/>
-            <path d="M13 33H35M24 29V40" stroke="#ffd86b" stroke-width="2.5"/>
-            <path d="M24 29C20 29 18 25 21 24C23 23.5 24 26 24 29Z" fill="#ffd86b"/>
-            <path d="M24 29C28 29 30 25 27 24C25 23.5 24 26 24 29Z" fill="#ffd86b"/>
-            <path d="M21 19V10L31 8V17" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="18.5" cy="19.5" r="3.2" fill="#ffffff"/>
-            <circle cx="28.5" cy="17.5" r="3.2" fill="#ffffff"/>
+        <div class="bauble-wrap">
+          <svg viewBox="0 0 68 70" fill="none">
+            <defs>
+              <radialGradient id="b1" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ff8fa3"/>
+                <stop offset="45%" stop-color="#e01e48"/>
+                <stop offset="100%" stop-color="#7a0922"/>
+              </radialGradient>
+            </defs>
+            <circle cx="34" cy="6.5" r="3.2" stroke="#ffd86b" stroke-width="1.8"/>
+            <rect x="28.5" y="9" width="11" height="5.5" rx="2" fill="#f7c948" stroke="#b88414" stroke-width="1"/>
+            <circle cx="34" cy="40" r="25.5" fill="url(#b1)" stroke="rgba(255,235,240,0.45)" stroke-width="1"/>
+            <ellipse cx="25" cy="27" rx="5.5" ry="3.2" transform="rotate(-32 25 27)" fill="#ffffff" fill-opacity="0.45"/>
+            <g stroke="#ffffff" stroke-opacity="0.88" stroke-width="1.5" stroke-linecap="round">
+              <line x1="34" y1="25" x2="34" y2="55"/>
+              <line x1="19" y1="40" x2="49" y2="40"/>
+              <line x1="23.5" y1="29.5" x2="44.5" y2="50.5"/>
+              <line x1="44.5" y1="29.5" x2="23.5" y2="50.5"/>
+              <path d="M31 28L34 31L37 28M31 52L34 49L37 52M22 37L25 40L22 43M46 37L43 40L46 43"/>
+            </g>
           </svg>
         </div>
         <div class="card-info">
           <div class="card-title">Зиночка и ритм</div>
-          <div class="card-desc">Угадай ритмический рисунок на слух и укрась комнату</div>
         </div>
         <div class="play-btn">▶</div>
       </a>
 
-      <!-- 2. Трезвучия с Матроскиным -->
+      <!-- 2. Трезвучия с Матроскиным — Сапфирово-синий шар с морозными завитками -->
       <a class="game-card" href="трезвучия с матроскиным.html">
-        <div class="icon-box ic-cat">
-          <svg viewBox="0 0 48 48" fill="none">
-            <path d="M13 20L11 10L20 15" fill="#4b6584"/>
-            <path d="M35 20L37 10L28 15" fill="#4b6584"/>
-            <circle cx="24" cy="26" r="13" fill="#778ca3"/>
-            <path d="M14 23H19M29 23H34M21 15V19M24 14V19M27 15V19" stroke="#2f3542" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="19.5" cy="24" r="2.2" fill="#fff"/>
-            <circle cx="28.5" cy="24" r="2.2" fill="#fff"/>
-            <circle cx="19.5" cy="24" r="1.1" fill="#1e272e"/>
-            <circle cx="28.5" cy="24" r="1.1" fill="#1e272e"/>
-            <polygon points="24,27 22,29.5 26,29.5" fill="#ff7675"/>
-            <path d="M21 31.5Q24 34 27 31.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+        <div class="bauble-wrap">
+          <svg viewBox="0 0 68 70" fill="none">
+            <defs>
+              <radialGradient id="b2" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#8be0ff"/>
+                <stop offset="48%" stop-color="#1976d2"/>
+                <stop offset="100%" stop-color="#092b66"/>
+              </radialGradient>
+            </defs>
+            <circle cx="34" cy="6.5" r="3.2" stroke="#e2f1ff" stroke-width="1.8"/>
+            <rect x="28.5" y="9" width="11" height="5.5" rx="2" fill="#d9ecff" stroke="#7aa7d9" stroke-width="1"/>
+            <circle cx="34" cy="40" r="25.5" fill="url(#b2)" stroke="rgba(215,242,255,0.5)" stroke-width="1"/>
+            <ellipse cx="25" cy="27" rx="5.5" ry="3.2" transform="rotate(-32 25 27)" fill="#ffffff" fill-opacity="0.48"/>
+            <path d="M12 37Q20 31 27 37T41 37T56 37" stroke="#e8f7ff" stroke-opacity="0.88" stroke-width="1.7" stroke-linecap="round"/>
+            <path d="M13 45Q21 51 28 45T42 45T55 45" stroke="#e8f7ff" stroke-opacity="0.88" stroke-width="1.7" stroke-linecap="round"/>
+            <circle cx="20" cy="41" r="1.4" fill="#fff"/>
+            <circle cx="34" cy="41" r="1.7" fill="#fff"/>
+            <circle cx="48" cy="41" r="1.4" fill="#fff"/>
+            <circle cx="27" cy="29" r="1.2" fill="#fff" fill-opacity="0.8"/>
+            <circle cx="41" cy="52" r="1.2" fill="#fff" fill-opacity="0.8"/>
           </svg>
         </div>
         <div class="card-info">
           <div class="card-title">Трезвучия с Матроскиным</div>
-          <div class="card-desc">Найди пары трезвучий и помоги коту дойти до Мурки</div>
         </div>
         <div class="play-btn">▶</div>
       </a>
 
-      <!-- 3. Царевна-лягушка -->
+      <!-- 3. Царевна-лягушка — Изумрудно-зелёный шар с морозным орнаментом и звёздами -->
       <a class="game-card" href="tsarevna-lyagushka.html">
-        <div class="icon-box ic-frog">
-          <svg viewBox="0 0 48 48" fill="none">
-            <polygon points="17,15 20,9 24,14 28,9 31,15" fill="#ffd86b" stroke="#f39c12" stroke-width="1.4" stroke-linejoin="round"/>
-            <circle cx="17.5" cy="20.5" r="4.5" fill="#2ecc71"/>
-            <circle cx="30.5" cy="20.5" r="4.5" fill="#2ecc71"/>
-            <circle cx="17.5" cy="20.5" r="2.4" fill="#fff"/>
-            <circle cx="30.5" cy="20.5" r="2.4" fill="#fff"/>
-            <circle cx="17.5" cy="20.5" r="1.2" fill="#1e272e"/>
-            <circle cx="30.5" cy="20.5" r="1.2" fill="#1e272e"/>
-            <ellipse cx="24" cy="29" rx="13" ry="9.5" fill="#27ae60"/>
-            <ellipse cx="24" cy="31" rx="9" ry="5.5" fill="#a3e4d7"/>
-            <path d="M18 28.5Q24 33.5 30 28.5" stroke="#145a32" stroke-width="2" stroke-linecap="round"/>
+        <div class="bauble-wrap">
+          <svg viewBox="0 0 68 70" fill="none">
+            <defs>
+              <radialGradient id="b3" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#88f7c4"/>
+                <stop offset="48%" stop-color="#159c5b"/>
+                <stop offset="100%" stop-color="#064729"/>
+              </radialGradient>
+            </defs>
+            <circle cx="34" cy="6.5" r="3.2" stroke="#ffd86b" stroke-width="1.8"/>
+            <rect x="28.5" y="9" width="11" height="5.5" rx="2" fill="#f7c948" stroke="#b88414" stroke-width="1"/>
+            <circle cx="34" cy="40" r="25.5" fill="url(#b3)" stroke="rgba(215,255,235,0.48)" stroke-width="1"/>
+            <ellipse cx="25" cy="27" rx="5.5" ry="3.2" transform="rotate(-32 25 27)" fill="#ffffff" fill-opacity="0.45"/>
+            <path d="M11 34C17 42 23 42 28 34C32 28 36 28 40 34C45 42 51 42 57 34" stroke="#eafff4" stroke-opacity="0.88" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M14 48C20 43 25 46 29 50C33 54 37 54 41 50C45 46 50 44 54 48" stroke="#ffd86b" stroke-opacity="0.85" stroke-width="1.5" stroke-linecap="round"/>
+            <polygon points="34,37 35.3,40.2 38.8,40.5 36.1,42.7 36.9,46 34,44.2 31.1,46 31.9,42.7 29.2,40.5 32.7,40.2" fill="#ffffff" fill-opacity="0.9"/>
           </svg>
         </div>
         <div class="card-info">
           <div class="card-title">Царевна-лягушка</div>
-          <div class="card-desc">Построй обращения трезвучий и перепрыгни через реку</div>
         </div>
         <div class="play-btn">▶</div>
       </a>
 
-      <!-- 4. Буквенные обозначения -->
+      <!-- 4. Укрась ёлочку — Золотисто-медовый шар с кружевной морозной розеткой -->
       <a class="game-card" href="bukvy.html">
-        <div class="icon-box ic-letters">
-          <svg viewBox="0 0 48 48" fill="none">
-            <rect x="8" y="10" width="32" height="28" rx="6" fill="#ffffff" fill-opacity="0.92"/>
-            <text x="15" y="25" fill="#c0392b" font-family="Georgia, serif" font-weight="bold" font-size="14">C</text>
-            <text x="26" y="25" fill="#2980b9" font-family="Georgia, serif" font-weight="bold" font-size="14">G</text>
-            <text x="14" y="35" fill="#27ae60" font-family="Georgia, serif" font-weight="bold" font-size="13">Fis</text>
-            <path d="M34 33V26L38 25V31" stroke="#8e44ad" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="33" cy="33.5" r="1.8" fill="#8e44ad"/>
+        <div class="bauble-wrap">
+          <svg viewBox="0 0 68 70" fill="none">
+            <defs>
+              <radialGradient id="b4" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#fff0a6"/>
+                <stop offset="48%" stop-color="#e59a18"/>
+                <stop offset="100%" stop-color="#7c4304"/>
+              </radialGradient>
+            </defs>
+            <circle cx="34" cy="6.5" r="3.2" stroke="#fff3c4" stroke-width="1.8"/>
+            <rect x="28.5" y="9" width="11" height="5.5" rx="2" fill="#ffe799" stroke="#b87c14" stroke-width="1"/>
+            <circle cx="34" cy="40" r="25.5" fill="url(#b4)" stroke="rgba(255,248,215,0.55)" stroke-width="1"/>
+            <ellipse cx="25" cy="27" rx="5.5" ry="3.2" transform="rotate(-32 25 27)" fill="#ffffff" fill-opacity="0.5"/>
+            <circle cx="34" cy="41" r="11.5" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+            <path d="M34 26C37 33 41 37 48 41C41 45 37 49 34 56C31 49 27 45 20 41C27 37 31 33 34 26Z" stroke="#ffffff" stroke-opacity="0.92" stroke-width="1.5" fill="rgba(255,255,255,0.16)"/>
+            <circle cx="34" cy="41" r="2.6" fill="#ffffff"/>
           </svg>
         </div>
         <div class="card-info">
-          <div class="card-title">Буквенные обозначения</div>
-          <div class="card-desc">Соедини ноты на нотном стане с их латинскими буквами</div>
+          <div class="card-title">Укрась ёлочку</div>
         </div>
         <div class="play-btn">▶</div>
       </a>
 
-      <!-- 5. Интервалы -->
+      <!-- 5. Собери снеговика — Ледяной серебристо-голубой шар с морозными папоротниками -->
       <a class="game-card" href="intervaly.html">
-        <div class="icon-box ic-interv">
-          <svg viewBox="0 0 48 48" fill="none">
-            <line x1="9" y1="16" x2="39" y2="16" stroke="#fff" stroke-width="1.6" stroke-opacity="0.75"/>
-            <line x1="9" y1="22" x2="39" y2="22" stroke="#fff" stroke-width="1.6" stroke-opacity="0.75"/>
-            <line x1="9" y1="28" x2="39" y2="28" stroke="#fff" stroke-width="1.6" stroke-opacity="0.75"/>
-            <line x1="9" y1="34" x2="39" y2="34" stroke="#fff" stroke-width="1.6" stroke-opacity="0.75"/>
-            <ellipse cx="19" cy="31" rx="4.5" ry="3.2" transform="rotate(-18 19 31)" fill="#fff"/>
-            <ellipse cx="29" cy="19" rx="4.5" ry="3.2" transform="rotate(-18 29 19)" fill="#ffd86b"/>
-            <line x1="23" y1="31" x2="23" y2="14" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
-            <line x1="33" y1="19" x2="33" y2="35" stroke="#ffd86b" stroke-width="2.2" stroke-linecap="round"/>
+        <div class="bauble-wrap">
+          <svg viewBox="0 0 68 70" fill="none">
+            <defs>
+              <radialGradient id="b5" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="48%" stop-color="#7ec8f2"/>
+                <stop offset="100%" stop-color="#28679e"/>
+              </radialGradient>
+            </defs>
+            <circle cx="34" cy="6.5" r="3.2" stroke="#e2f4ff" stroke-width="1.8"/>
+            <rect x="28.5" y="9" width="11" height="5.5" rx="2" fill="#d9f0ff" stroke="#6aa6d4" stroke-width="1"/>
+            <circle cx="34" cy="40" r="25.5" fill="url(#b5)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+            <ellipse cx="25" cy="27" rx="5.5" ry="3.2" transform="rotate(-32 25 27)" fill="#ffffff" fill-opacity="0.55"/>
+            <path d="M22 57C22 46 26 37 33 30" stroke="#ffffff" stroke-opacity="0.92" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M24 49C20 47 18 44 18 41M26 43C22 41 21 38 21 35M29 37C26 35 25 32 25 29" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M45 56C44 46 41 39 36 33" stroke="#ffffff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M43 48C47 46 49 43 49 40M41 42C45 40 46 37 46 34" stroke="#ffffff" stroke-opacity="0.88" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="card-info">
-          <div class="card-title">Интервалы</div>
-          <div class="card-desc">Тренажёр по музыкальным интервалам</div>
+          <div class="card-title">Собери снеговика</div>
         </div>
         <div class="play-btn">▶</div>
       </a>
 
-      <!-- 6. Параллельные тональности -->
+      <!-- 6. Дайте синий шарик — Глубокий кобальтово-синий шар с узором из снежных кристаллов -->
       <a class="game-card" href="tonalnosti.html">
-        <div class="icon-box ic-tonal">
-          <svg viewBox="0 0 48 48" fill="none">
-            <circle cx="24" cy="27" r="11" fill="#3498db" stroke="#bfe6ff" stroke-width="2"/>
-            <rect x="21" y="13" width="6" height="3.5" rx="1" fill="#ffd86b"/>
-            <circle cx="24" cy="11" r="2.2" stroke="#ffd86b" stroke-width="1.6"/>
-            <path d="M24 20L25.5 23.5L29.5 24L26.5 26.5L27.3 30.5L24 28.5L20.7 30.5L21.5 26.5L18.5 24L22.5 23.5Z" fill="#ffd86b"/>
+        <div class="bauble-wrap">
+          <svg viewBox="0 0 68 70" fill="none">
+            <defs>
+              <radialGradient id="b6" cx="35%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#7ab8ff"/>
+                <stop offset="45%" stop-color="#1b4fd8"/>
+                <stop offset="100%" stop-color="#071952"/>
+              </radialGradient>
+            </defs>
+            <circle cx="34" cy="6.5" r="3.2" stroke="#dceeff" stroke-width="1.8"/>
+            <rect x="28.5" y="9" width="11" height="5.5" rx="2" fill="#d4e9ff" stroke="#6293d6" stroke-width="1"/>
+            <circle cx="34" cy="40" r="25.5" fill="url(#b6)" stroke="rgba(185,222,255,0.6)" stroke-width="1.1"/>
+            <ellipse cx="25" cy="27" rx="5.8" ry="3.3" transform="rotate(-32 25 27)" fill="#ffffff" fill-opacity="0.5"/>
+            <path d="M10 38L18 33L26 39L34 32L42 39L50 33L58 38" stroke="#dff2ff" stroke-opacity="0.9" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M11 45L18 50L26 44L34 51L42 44L50 50L57 45" stroke="#dff2ff" stroke-opacity="0.9" stroke-width="1.6" stroke-linejoin="round"/>
+            <polygon points="34,36 37,41.5 34,47 31,41.5" fill="#ffffff" fill-opacity="0.9"/>
+            <circle cx="22" cy="27" r="1.3" fill="#ffffff"/>
+            <circle cx="46" cy="28" r="1.3" fill="#ffffff"/>
+            <circle cx="23" cy="54" r="1.3" fill="#ffffff"/>
+            <circle cx="45" cy="54" r="1.3" fill="#ffffff"/>
           </svg>
         </div>
         <div class="card-info">
-          <div class="card-title">Параллельные тональности</div>
-          <div class="card-desc">Подбери пары тональностей вместе с галчонком Хватайкой</div>
+          <div class="card-title">Дайте синий шарик</div>
         </div>
         <div class="play-btn">▶</div>
       </a>
 
-      <!-- 7. Музыкальная теория -->
+      <!-- 7. Винтажные открытки — Аметистово-лиловый шар с морозным кружевом -->
       <a class="game-card" href="teoriya.html">
-        <div class="icon-box ic-theory">
-          <svg viewBox="0 0 48 48" fill="none">
-            <path d="M11 14C16 12 21 13 24 16C27 13 32 12 37 14V35C32 33 27 34 24 37C21 34 16 33 11 35V14Z" fill="#ffffff" fill-opacity="0.94"/>
-            <line x1="24" y1="16" x2="24" y2="37" stroke="#e67e22" stroke-width="2"/>
-            <path d="M18 27V20L21 19V25" stroke="#d35400" stroke-width="1.8" stroke-linecap="round"/>
-            <circle cx="17" cy="27.5" r="1.7" fill="#d35400"/>
-            <path d="M28 21C28 19.3 31.5 19.3 31.5 21.3C31.5 22.8 29.5 23.4 29.5 25" stroke="#2980b9" stroke-width="2" stroke-linecap="round"/>
-            <circle cx="29.5" cy="28" r="1.3" fill="#2980b9"/>
+        <div class="bauble-wrap">
+          <svg viewBox="0 0 68 70" fill="none">
+            <defs>
+              <radialGradient id="b7" cx="35%" cy="30%" r="70%">
+                <stop offset="0%" stop-color="#e5b8ff"/>
+                <stop offset="48%" stop-color="#8c44c9"/>
+                <stop offset="100%" stop-color="#3b1163"/>
+              </radialGradient>
+            </defs>
+            <circle cx="34" cy="6.5" r="3.2" stroke="#ffd86b" stroke-width="1.8"/>
+            <rect x="28.5" y="9" width="11" height="5.5" rx="2" fill="#f7c948" stroke="#b88414" stroke-width="1"/>
+            <circle cx="34" cy="40" r="25.5" fill="url(#b7)" stroke="rgba(242,218,255,0.52)" stroke-width="1"/>
+            <ellipse cx="25" cy="27" rx="5.5" ry="3.2" transform="rotate(-32 25 27)" fill="#ffffff" fill-opacity="0.48"/>
+            <path d="M12 33C16 39 22 39 26 33C30 39 38 39 42 33C46 39 52 39 56 33" stroke="#fff5ff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M13 48C17 42 22 42 26 48C30 42 38 42 42 48C46 42 51 42 55 48" stroke="#fff5ff" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round"/>
+            <circle cx="20" cy="40.5" r="2" fill="#ffd86b"/>
+            <circle cx="34" cy="40.5" r="2.4" fill="#ffffff"/>
+            <circle cx="48" cy="40.5" r="2" fill="#ffd86b"/>
           </svg>
         </div>
         <div class="card-info">
-          <div class="card-title">Музыкальная теория</div>
-          <div class="card-desc">Вопросы и задания по основам сольфеджио</div>
+          <div class="card-title">Винтажные открытки</div>
         </div>
         <div class="play-btn">▶</div>
       </a>
     </section>
-
-    <footer>❄ С Новым годом и удачи на занятиях по сольфеджио! ❄</footer>
   </main>
 
   <script>
@@ -376,17 +454,20 @@
       let width = canvas.width = window.innerWidth;
       let height = canvas.height = window.innerHeight;
 
-      const flakesCount = Math.min(90, Math.floor((width * height) / 11000));
+      const flakesCount = Math.min(220, Math.max(130, Math.floor((width * height) / 4200)));
       const flakes = [];
 
       for (let i = 0; i < flakesCount; i++) {
         flakes.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          r: Math.random() * 2.8 + 1.1,
-          speedY: Math.random() * 1.1 + 0.45,
-          speedX: (Math.random() - 0.5) * 0.5,
-          alpha: Math.random() * 0.55 + 0.35
+          r: Math.random() * 3.2 + 1.1,
+          speedY: Math.random() * 1.35 + 0.45,
+          speedX: (Math.random() - 0.5) * 0.65,
+          alpha: Math.random() * 0.6 + 0.35,
+          isCrystal: Math.random() > 0.72,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.02
         });
       }
 
@@ -395,23 +476,44 @@
         height = canvas.height = window.innerHeight;
       });
 
+      function drawCrystal(x, y, radius, angle, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(angle);
+        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha})`;
+        ctx.lineWidth = 1.1;
+        for (let k = 0; k < 3; k++) {
+          ctx.rotate(Math.PI / 3);
+          ctx.beginPath();
+          ctx.moveTo(-radius, 0);
+          ctx.lineTo(radius, 0);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
       function draw() {
         ctx.clearRect(0, 0, width, height);
         for (const f of flakes) {
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
-          ctx.fill();
+          if (f.isCrystal) {
+            drawCrystal(f.x, f.y, f.r * 1.45, f.angle, f.alpha);
+            f.angle += f.spin;
+          } else {
+            ctx.beginPath();
+            ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255, 255, 255, ${f.alpha})`;
+            ctx.fill();
+          }
 
           f.y += f.speedY;
-          f.x += f.speedX + Math.sin(f.y * 0.015) * 0.25;
+          f.x += f.speedX + Math.sin(f.y * 0.015) * 0.3;
 
-          if (f.y > height + 5) {
-            f.y = -5;
+          if (f.y > height + 8) {
+            f.y = -8;
             f.x = Math.random() * width;
           }
-          if (f.x > width + 5) f.x = -5;
-          if (f.x < -5) f.x = width + 5;
+          if (f.x > width + 8) f.x = -8;
+          if (f.x < -8) f.x = width + 8;
         }
         requestAnimationFrame(draw);
       }
